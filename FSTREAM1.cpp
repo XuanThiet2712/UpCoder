@@ -8,5 +8,5 @@ int main(){
 	int n ; cin >> n ; 
 	int can = sqrt(n) ; 
 	cout << (can * can == n ? "YES" : "NO");
-
+	
 }

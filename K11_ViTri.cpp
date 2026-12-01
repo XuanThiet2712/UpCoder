@@ -2,9 +2,11 @@
 #include <string>
 using namespace std  ; 
 int main(){
-	string A , B ; 
+	string A ;
+	char k ; 
 	getline(cin , A);
-	getline(cin , B);
-	size_t pos = A.find(B);
-	cout << (pos == string::npos ? 0 : pos );
+	cin >> k ; 
+	for(int i = 0 ; i < A.size() ; i++){
+		if(A[i] == k ) cout << i << " " ;
+	}
 }

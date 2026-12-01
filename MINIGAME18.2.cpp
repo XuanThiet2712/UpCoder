@@ -10,4 +10,5 @@ int main(){
 		cout << tmp << endl ;
 		sum += stoi(tmp);
 	}
+	cout << sum ; 
 }

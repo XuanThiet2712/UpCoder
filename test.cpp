@@ -1,11 +1,7 @@
 #include <iostream>
+#include <cmath>
 using namespace std ; 
 int main(){
-	int n = 10 ; 
-	const int *p = &n ;
-	n+=5 ; 
-
-	cout << *p << endl ; 
-	*p += 10 ; 
-	cout << *p << endl ; 
+	int n = pow(e,2) ; 
+	cout << n; 
 }

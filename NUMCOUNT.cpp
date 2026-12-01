@@ -4,7 +4,6 @@
 using namespace std ; 
 int main(){
 	string s ; 
-
 	while(getline(cin , s)){
 		int count(0) ; 
 		stringstream ss(s) ;

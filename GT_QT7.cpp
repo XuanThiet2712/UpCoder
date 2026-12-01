@@ -1,33 +1,54 @@
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
-int main(){
-	int n , r ; 
-	cin >> n >> r ; 
-	int k[n] , v[n] ; 
-	vector<int> p , p1 ; 
-	for(int &x : k )
-		cin >> x ; 
-	for(int &x : v)
-		cin >> x ; 
-	int MAX = 0 ; 
-	for(int i = 0 ; i < n ; i++){
-		int tl = v[i] , tg = k[i]; 
-		p.push_back(i+1);
-		for(int j = i + 1  ; j < n ; j++){
-			if(tg + k[j] > r ) continue ; 
-			tg += k[j] ;
-			tl += v[j] ;
-			p.push_back(j+1) ; 
+
+int n, r;
+vector<int> k, v;
+
+int best = 0;
+vector<int> ans, cur;
+
+void Try(int i, int time, int money) {
+	if (time > r) return;
+	
+	if (i == n) {
+		if (money > best) {
+			best = money;
+			ans = cur;
 		}
-		if (tl > MAX ) MAX = tl , p1 = p ; 
-		p.clear();
-	}
-	cout << MAX << endl ; 
-	if(p1.empty()) cout << -1 ; 
-	else{
-		for(int x : p1)
-			cout << x << " " ; 
+		return;
 	}
 	
+	// Không chọn dự án i
+	Try(i + 1, time, money);
+	
+	// Chọn dự án i
+	cur.push_back(i + 1);
+	Try(i + 1, time + k[i], money + v[i]);
+	cur.pop_back();
+}
+
+int main() {
+	cin >> n >> r;
+	
+	k.resize(n);
+	v.resize(n);
+	
+	for (int i = 0; i < n; i++)
+		cin >> k[i];
+	
+	for (int i = 0; i < n; i++)
+		cin >> v[i];
+	
+	Try(0, 0, 0);
+	
+	cout << best << '\n';
+	
+	if (ans.empty()) {
+		cout << -1;
+	} else {
+		for (int x : ans)
+			cout << x << ' ';
+	}
+	
+	return 0;
 }
