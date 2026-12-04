@@ -4,14 +4,14 @@ using namespace std;
 
 int linearSearch(int a[], int n, int x) {
 	
-	int maxValue;
+	int maxValue = -1e9;
 	int result = -1;
 	
 	for (int i = 0; i < n; i++) {
 		
 		if (a[i] <= x) {
 			
-			if (result == -1 || a[i] > maxValue) {
+			if (a[i] > maxValue) {
 				
 				maxValue = a[i];
 				result = i;
@@ -24,13 +24,13 @@ int linearSearch(int a[], int n, int x) {
 
 int main() {
 	
-	int x, n;
-	cin >> x >> n;
+	int x, n = 0 ;
+	cin >> x;
 	
-	int a[n];
+	int a[100];
 	
-	for (int i = 0; i < n; i++) {
-		cin >> a[i];
+	while(cin >> a[n]){
+		n++;
 	}
 	
 	cout << linearSearch(a, n, x);
