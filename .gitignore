@@ -1,0 +1,28 @@
+# File thực thi
+*.exe
+*.dll
+
+# File biên dịch
+*.obj
+*.o
+*.pdb
+*.ilk
+*.class
+
+# Thư mục build C# / Visual Studio
+bin/
+obj/
+.vs/
+
+# File cấu hình cá nhân Visual Studio
+*.user
+*.suo
+*.cache
+
+# File tạm
+*.tmp
+*.log
+
+# File hệ thống
+Thumbs.db
+.DS_Store

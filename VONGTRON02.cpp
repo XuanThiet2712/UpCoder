@@ -20,10 +20,8 @@ void VongTron2(int zk[], int n, int k){
 		//if !a.empty
 		if(!v.empty()){
 			i = pos % v.size();
-			posK++;
+			posK = (posK + 1) % k;
 		}
-		if (posK == k)
-			posK = 0;
 		//i = pos 
 		//if zk > 2
 		//zk = 0
